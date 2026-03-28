@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LetsFarm — Saving Agriculture in the Modern Age</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0c1a0e;--ink2:#142018;--ink3:#1c2e20;
+  --forest:#2d6e42;--sage:#4a9e64;--mint:#72d48a;--glow:#a8f0bc;
+  --gold:#c8962a;--amber:#e8b84a;--rust:#c45a2a;
+  --paper:#f4efe4;--parchment:#faf6ee;--white:#ffffff;
+  --mist:rgba(244,239,228,.06);--mist2:rgba(244,239,228,.1);
+  --border:rgba(114,212,138,.12);--border2:rgba(114,212,138,.22);
+  --shadow:0 2px 24px rgba(12,26,14,.4);
+  --r:10px;--r2:18px;--r3:28px;--rpill:999px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--ink);color:var(--paper);overflow-x:hidden;cursor:none}
+
+/* ── CURSOR ── */
+#cur{position:fixed;width:10px;height:10px;background:var(--mint);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .1s}
+#cur2{position:fixed;width:36px;height:36px;border:1.5px solid rgba(114,212,138,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s}
+@media(max-width:768px){#cur,#cur2{display:none}body{cursor:auto}}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(--sage);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2.5rem;transition:all .35s}
+nav.solid{background:rgba(12,26,14,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:.85rem 2.5rem}
+.logo{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:900;color:var(--paper);text-decoration:none;display:flex;align-items:center;gap:.5rem;letter-spacing:-.01em}
+.logo-mark{width:26px;height:26px;background:linear-gradient(135deg,var(--forest),var(--mint));border-radius:6px 14px 6px 14px;display:flex;align-items:center;justify-content:center;font-size:.75rem}
+.nav-r{display:flex;align-items:center;gap:1rem}
+.nav-links{display:flex;gap:1.75rem}
+.nav-links a{font-size:.8rem;font-weight:500;color:rgba(244,239,228,.5);text-decoration:none;letter-spacing:.04em;transition:color .2s}
+.nav-links a:hover{color:var(--paper)}
+.nav-btn{background:linear-gradient(135deg,var(--forest),var(--sage));color:var(--paper);font-weight:600;font-size:.78rem;padding:.6rem 1.35rem;border-radius:var(--rpill);border:none;cursor:none;transition:opacity .2s,transform .2s;letter-spacing:.03em}
+.nav-btn:hover{opacity:.9;transform:translateY(-1px)}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+
+/* ── USP HERO ── */
+#usp{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:8rem 2.5rem 5rem;position:relative;overflow:hidden;
+}
+.usp-noise{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+.usp-glow{position:absolute;top:-20%;left:-10%;width:70vw;height:70vw;max-width:800px;max-height:800px;border-radius:50%;background:radial-gradient(circle,rgba(45,110,66,.18) 0%,transparent 65%);pointer-events:none}
+.usp-glow2{position:absolute;bottom:-20%;right:-10%;width:50vw;height:50vw;max-width:600px;border-radius:50%;background:radial-gradient(circle,rgba(200,150,42,.08) 0%,transparent 65%);pointer-events:none}
+.usp-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.usp-eyebrow{display:inline-flex;align-items:center;gap:.6rem;background:rgba(114,212,138,.08);border:1px solid var(--border2);border-radius:var(--rpill);padding:.35rem .9rem;margin-bottom:1.75rem}
+.usp-eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--mint);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(114,212,138,.5)}50%{box-shadow:0 0 0 6px rgba(114,212,138,0)}}
+.usp-eyebrow span{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+.usp-headline{
+  font-family:'Fraunces',serif;
+  font-size:clamp(3rem,7.5vw,7rem);
+  font-weight:900;line-height:.96;letter-spacing:-.02em;
+  color:var(--paper);
+}
+.usp-headline .em{font-style:italic;font-weight:700;color:var(--mint)}
+.usp-headline .gold{background:linear-gradient(90deg,var(--gold),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.usp-sub{font-size:1.15rem;font-weight:300;color:rgba(244,239,228,.58);line-height:1.75;max-width:580px;margin-top:1.75rem}
+.usp-pill-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.5rem}
+.usp-pill{
+  display:flex;align-items:center;gap:.5rem;
+  border:1px solid var(--border2);border-radius:var(--rpill);
+  padding:.5rem 1.1rem;font-size:.8rem;font-weight:600;
+  color:rgba(244,239,228,.7);background:var(--mist);
+  transition:all .2s;
+}
+.usp-pill:hover{background:rgba(114,212,138,.1);border-color:rgba(114,212,138,.4);color:var(--paper)}
+.usp-pill .pip{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.usp-cta-row{display:flex;gap:1rem;margin-top:3rem;flex-wrap:wrap}
+.btn-a{background:linear-gradient(135deg,var(--forest),var(--mint));color:var(--ink);font-weight:700;font-size:.9rem;padding:.95rem 2.2rem;border-radius:var(--rpill);border:none;cursor:none;transition:transform .2s,box-shadow .2s}
+.btn-a:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(114,212,138,.3)}
+.btn-b{border:1.5px solid rgba(244,239,228,.2);color:rgba(244,239,228,.75);font-size:.9rem;font-weight:500;padding:.95rem 2.2rem;border-radius:var(--rpill);background:transparent;cursor:none;transition:all .2s}
+.btn-b:hover{border-color:rgba(244,239,228,.5);color:var(--paper)}
+.usp-stats-row{display:flex;gap:2.5rem;flex-wrap:wrap;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border)}
+.usp-stat-n{font-family:'Fraunces',serif;font-size:2.6rem;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--gold),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.usp-stat-l{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,228,.35);margin-top:.3rem}
+
+/* ── SECTION SHELL ── */
+.sec{padding:5.5rem 2.5rem;position:relative}
+.wrap{max-width:1100px;margin:0 auto}
+.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);display:block;margin-bottom:.85rem}
+.sec-h{font-family:'Fraunces',serif;font-size:clamp(2rem,4.5vw,3.5rem);font-weight:900;line-height:1.06;letter-spacing:-.02em;color:var(--paper)}
+.sec-h em{font-style:italic;color:var(--mint)}
+.sec-p{font-size:.98rem;color:rgba(244,239,228,.52);line-height:1.82;max-width:560px;margin-top:1.1rem;font-weight:300}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0 2.5rem}
+
+/* ── PROBLEM SECTION ── */
+#problem{background:var(--paper);color:var(--ink)}
+#problem .eyebrow{color:var(--rust)}
+#problem .sec-h{color:var(--ink)}
+#problem .sec-p{color:rgba(12,26,14,.5)}
+.problem-intro{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-bottom:4rem}
+.problem-left{}
+.crisis-visual{
+  background:var(--ink);border-radius:var(--r3);padding:2rem;
+  display:flex;flex-direction:column;gap:.75rem;
+  box-shadow:0 20px 60px rgba(12,26,14,.2);
+}
+.crisis-bar-row{display:flex;align-items:center;gap:1rem}
+.crisis-bar-label{font-size:.75rem;font-weight:600;color:rgba(244,239,228,.5);width:110px;flex-shrink:0;text-align:right}
+.crisis-bar-track{flex:1;height:10px;background:rgba(244,239,228,.07);border-radius:5px;overflow:hidden}
+.crisis-bar-fill{height:100%;border-radius:5px;animation:barGrow 1.2s ease forwards;transform-origin:left}
+@keyframes barGrow{from{width:0%}}
+.crisis-bar-val{font-size:.75rem;font-weight:700;color:var(--amber);width:36px;text-align:right;flex-shrink:0}
+.crisis-caption{font-size:.7rem;color:rgba(244,239,228,.25);text-align:center;margin-top:.5rem;font-style:italic}
+.problems-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.prob-card{
+  background:white;border-radius:var(--r2);padding:1.75rem;
+  border-left:4px solid var(--rust);
+  box-shadow:0 2px 20px rgba(12,26,14,.06);
+  transition:transform .3s;
+}
+.prob-card:hover{transform:translateY(-4px)}
+.prob-icon{font-size:2rem;margin-bottom:1rem}
+.prob-title{font-weight:700;font-size:.95rem;color:var(--ink);margin-bottom:.5rem}
+.prob-text{font-size:.82rem;color:rgba(12,26,14,.55);line-height:1.65}
+.prob-stat{font-size:1.5rem;font-weight:900;font-family:'Fraunces',serif;color:var(--rust);margin-top:.75rem}
+.prob-stat-label{font-size:.68rem;color:rgba(12,26,14,.4);letter-spacing:.06em;text-transform:uppercase}
+
+/* ── USP BREAKDOWN ── */
+#usp-breakdown{background:var(--ink2)}
+.usp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.usp-card{
+  border:1px solid var(--border);border-radius:var(--r3);padding:2rem;
+  background:var(--mist);position:relative;overflow:hidden;
+  transition:border-color .3s,background .3s,transform .3s;
+}
+.usp-card:hover{border-color:var(--border2);background:rgba(114,212,138,.06);transform:translateY(-4px)}
+.usp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0}
+.usp-card.c1::before{background:linear-gradient(90deg,var(--forest),var(--mint))}
+.usp-card.c2::before{background:linear-gradient(90deg,var(--gold),var(--amber))}
+.usp-card.c3::before{background:linear-gradient(90deg,#5a2dc8,#a87af0)}
+.usp-card-num{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:900;line-height:1;color:rgba(244,239,228,.06);margin-bottom:.75rem}
+.usp-card-icon{font-size:1.75rem;margin-bottom:.75rem}
+.usp-card-title{font-weight:700;font-size:1.05rem;color:var(--paper);margin-bottom:.6rem}
+.usp-card-body{font-size:.83rem;color:rgba(244,239,228,.48);line-height:1.72}
+.usp-card-tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .7rem;border-radius:var(--rpill);margin-top:1.1rem}
+.tag-green{background:rgba(114,212,138,.12);color:var(--mint);border:1px solid rgba(114,212,138,.2)}
+.tag-gold{background:rgba(200,150,42,.12);color:var(--amber);border:1px solid rgba(200,150,42,.2)}
+.tag-purple{background:rgba(168,122,240,.12);color:#c4a0f8;border:1px solid rgba(168,122,240,.2)}
+.vs-row{
+  display:flex;gap:1rem;margin-top:3rem;padding:2rem;
+  background:rgba(114,212,138,.04);border:1px solid var(--border);border-radius:var(--r2);
+  align-items:center;flex-wrap:wrap;
+}
+.vs-label{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,228,.3);flex-shrink:0}
+.vs-chips{display:flex;flex-wrap:wrap;gap:.6rem;flex:1}
+.vs-chip{font-size:.75rem;font-weight:500;padding:.35rem .85rem;border-radius:var(--rpill);background:rgba(244,239,228,.05);border:1px solid rgba(244,239,228,.1);color:rgba(244,239,228,.5)}
+.vs-chip.ours{background:rgba(114,212,138,.15);border-color:rgba(114,212,138,.3);color:var(--mint);font-weight:700}
+
+/* ── SCENARIOS ── */
+#scenarios{background:var(--ink)}
+.scenarios-intro{text-align:center;max-width:680px;margin:0 auto 4rem}
+.scenarios-intro .sec-p{margin:1rem auto 0;text-align:center}
+.scenario-tabs{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-bottom:3rem}
+.s-tab{
+  font-size:.78rem;font-weight:600;letter-spacing:.04em;
+  padding:.55rem 1.2rem;border-radius:var(--rpill);
+  border:1px solid var(--border);color:rgba(244,239,228,.45);
+  background:transparent;cursor:none;transition:all .2s;
+}
+.s-tab.active,.s-tab:hover{background:var(--forest);border-color:var(--sage);color:var(--paper)}
+.scenario-panel{display:none}
+.scenario-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.scenario-story{
+  background:var(--ink2);border:1px solid var(--border);border-radius:var(--r3);
+  overflow:hidden;
+}
+.scenario-story-header{
+  padding:1.75rem 2rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:1.25rem;
+}
+.scenario-avatar{
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+  border:2px solid var(--border2);
+}
+.scenario-name{font-weight:700;font-size:1rem;color:var(--paper)}
+.scenario-role{font-size:.75rem;color:var(--mint);margin-top:.2rem;font-weight:500}
+.scenario-loc{font-size:.72rem;color:rgba(244,239,228,.35);margin-top:.15rem}
+.scenario-body{padding:2rem}
+.scenario-before,.scenario-after{border-radius:var(--r);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.scenario-before{background:rgba(196,90,42,.08);border-left:3px solid var(--rust)}
+.scenario-after{background:rgba(45,110,66,.1);border-left:3px solid var(--mint)}
+.s-label{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.s-label.bad{color:var(--rust)}
+.s-label.good{color:var(--mint)}
+.s-text{font-size:.85rem;line-height:1.7;color:rgba(244,239,228,.7)}
+.scenario-outcome{
+  margin-top:1.25rem;padding:1.25rem;
+  background:rgba(200,150,42,.07);border:1px solid rgba(200,150,42,.2);
+  border-radius:var(--r);
+}
+.scenario-outcome-title{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem}
+.outcome-metrics{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:.75rem}
+.om{text-align:center}
+.om-n{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;color:var(--amber)}
+.om-l{font-size:.65rem;color:rgba(244,239,228,.35);text-transform:uppercase;letter-spacing:.07em;margin-top:.15rem}
+.scenario-how{display:flex;flex-direction:column;gap:1.25rem}
+.how-step{display:flex;gap:1.25rem;align-items:flex-start;padding:1.25rem;background:var(--mist);border:1px solid var(--border);border-radius:var(--r2);transition:background .2s,border-color .2s}
+.how-step:hover{background:rgba(114,212,138,.07);border-color:var(--border2)}
+.how-step-ico{width:44px;height:44px;border-radius:var(--r);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;background:linear-gradient(135deg,rgba(45,110,66,.3),rgba(114,212,138,.1));border:1px solid var(--border2)}
+.how-step-title{font-weight:700;font-size:.9rem;color:var(--paper);margin-bottom:.3rem}
+.how-step-text{font-size:.8rem;color:rgba(244,239,228,.48);line-height:1.65}
+.how-step-tag{display:inline-block;font-size:.62rem;font-weight:700;padding:.2rem .55rem;border-radius:var(--rpill);margin-top:.5rem;background:rgba(114,212,138,.1);color:var(--mint);border:1px solid rgba(114,212,138,.2)}
+
+/* ── MODERN AGE SECTION ── */
+#modern{background:var(--parchment);color:var(--ink)}
+#modern .eyebrow{color:var(--forest)}
+#modern .sec-h{color:var(--ink)}
+#modern .sec-p{color:rgba(12,26,14,.52)}
+.modern-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem;margin-top:3rem}
+.modern-card{
+  background:white;border-radius:var(--r2);overflow:hidden;
+  box-shadow:0 2px 20px rgba(12,26,14,.07);border:1px solid rgba(12,26,14,.07);
+  transition:transform .3s,box-shadow .3s;
+}
+.modern-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(12,26,14,.12)}
+.modern-card-top{
+  padding:2rem 2rem 1.5rem;
+  background:linear-gradient(135deg,var(--ink),var(--ink3));
+  color:var(--paper);position:relative;overflow:hidden;
+}
+.modern-card-top::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:rgba(114,212,138,.08)}
+.modern-card-icon{font-size:2rem;margin-bottom:.75rem;position:relative;z-index:1}
+.modern-card-title{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--paper);position:relative;z-index:1}
+.modern-card-subtitle{font-size:.78rem;color:var(--mint);margin-top:.3rem;font-weight:600;position:relative;z-index:1}
+.modern-card-body{padding:1.75rem 2rem}
+.modern-card-text{font-size:.87rem;color:rgba(12,26,14,.6);line-height:1.75;margin-bottom:1.25rem}
+.modern-bullets{display:flex;flex-direction:column;gap:.6rem}
+.mb{display:flex;align-items:flex-start;gap:.75rem;font-size:.82rem;color:rgba(12,26,14,.65);line-height:1.55}
+.mb-dot{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,var(--forest),var(--sage));display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.6rem;color:white;margin-top:.1rem}
+
+/* ── ECOSYSTEM MAP ── */
+#ecosystem{background:var(--ink2)}
+.eco-diagram{
+  margin-top:3.5rem;
+  background:var(--mist);border:1px solid var(--border);
+  border-radius:var(--r3);padding:3rem;
+  position:relative;overflow:hidden;
+}
+.eco-diagram::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(45,110,66,.12) 0%,transparent 65%);
+}
+.eco-center{
+  text-align:center;margin-bottom:3rem;position:relative;z-index:1;
+}
+.eco-hub{
+  display:inline-flex;flex-direction:column;align-items:center;
+  background:linear-gradient(135deg,var(--forest),var(--sage));
+  border-radius:var(--r2);padding:1.75rem 2.5rem;
+  box-shadow:0 8px 32px rgba(45,110,66,.4);
+}
+.eco-hub-icon{font-size:2rem;margin-bottom:.5rem}
+.eco-hub-title{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:900;color:white}
+.eco-hub-sub{font-size:.75rem;color:rgba(255,255,255,.7);margin-top:.25rem;letter-spacing:.06em;text-transform:uppercase}
+.eco-spokes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;position:relative;z-index:1}
+.eco-spoke{
+  background:var(--ink);border:1px solid var(--border);border-radius:var(--r2);
+  padding:1.5rem;text-align:center;transition:all .3s;
+}
+.eco-spoke:hover{border-color:var(--border2);background:rgba(114,212,138,.06);transform:translateY(-3px)}
+.eco-spoke-icon{font-size:1.5rem;margin-bottom:.6rem}
+.eco-spoke-title{font-weight:700;font-size:.9rem;color:var(--paper);margin-bottom:.4rem}
+.eco-spoke-text{font-size:.75rem;color:rgba(244,239,228,.4);line-height:1.6}
+.eco-spoke-tag{font-size:.62rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mint);margin-top:.6rem;display:block}
+.eco-flow{
+  display:flex;align-items:center;justify-content:center;
+  gap:.5rem;margin:2rem 0;flex-wrap:wrap;
+  font-size:.75rem;color:rgba(244,239,228,.4);
+}
+.eco-flow-item{
+  display:flex;align-items:center;gap:.4rem;
+  padding:.4rem .85rem;border-radius:var(--rpill);
+  border:1px solid var(--border);background:var(--mist);
+  color:rgba(244,239,228,.6);font-weight:500;
+}
+.eco-flow-arrow{color:var(--mint);font-size:1rem}
+
+/* ── PAYMENTS / HASHPAY ── */
+#payments{background:linear-gradient(160deg,var(--ink) 0%,#0a1a12 100%)}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem}
+.pay-visual{
+  background:var(--ink2);border:1px solid var(--border);border-radius:var(--r3);
+  padding:2rem;overflow:hidden;position:relative;
+}
+.pay-visual::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(168,122,240,.1),transparent 70%)}
+.pay-screen{border-radius:var(--r2);background:var(--ink);border:1px solid var(--border);padding:1.5rem;margin-bottom:1rem}
+.pay-screen-title{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,228,.3);margin-bottom:1.25rem}
+.pay-row{display:flex;align-items:center;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--border)}
+.pay-row:last-child{border-bottom:none}
+.pay-flag{font-size:1.2rem;width:32px;text-align:center;flex-shrink:0}
+.pay-currency{font-weight:700;font-size:.9rem;color:var(--paper)}
+.pay-amount{font-size:.78rem;color:rgba(244,239,228,.4);margin-top:.1rem}
+.pay-arrow{flex:1;display:flex;align-items:center;gap:.3rem;justify-content:center}
+.pay-arrow-line{flex:1;height:1.5px;background:linear-gradient(90deg,rgba(114,212,138,.2),var(--mint),rgba(114,212,138,.2));border-radius:1px}
+.pay-arrow-icon{font-size:.8rem;color:var(--mint)}
+.pay-converted{font-weight:700;font-size:.9rem;color:var(--mint);text-align:right}
+.pay-converted-label{font-size:.72rem;color:rgba(244,239,228,.3);text-align:right;margin-top:.1rem}
+.pay-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:linear-gradient(135deg,rgba(168,122,240,.15),rgba(114,212,138,.1));
+  border:1px solid rgba(168,122,240,.2);border-radius:var(--rpill);
+  padding:.4rem .9rem;font-size:.7rem;font-weight:700;color:#c4a0f8;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.pay-features{display:flex;flex-direction:column;gap:1.25rem}
+.pf{display:flex;gap:1.1rem;align-items:flex-start;padding:1.25rem;background:var(--mist);border:1px solid var(--border);border-radius:var(--r2);transition:all .2s}
+.pf:hover{background:rgba(168,122,240,.07);border-color:rgba(168,122,240,.2)}
+.pf-ico{width:40px;height:40px;border-radius:var(--r);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.05rem;background:linear-gradient(135deg,rgba(168,122,240,.2),rgba(114,212,138,.1));border:1px solid rgba(168,122,240,.2)}
+.pf-title{font-weight:700;font-size:.9rem;color:var(--paper);margin-bottom:.25rem}
+.pf-text{font-size:.8rem;color:rgba(244,239,228,.45);line-height:1.62}
+
+/* ── IMPACT ── */
+#impact{background:var(--paper);color:var(--ink)}
+#impact .eyebrow{color:var(--forest)}
+#impact .sec-h{color:var(--ink)}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:3rem}
+.impact-card{
+  padding:2rem 1.5rem;border-radius:var(--r2);text-align:center;
+  border:1px solid rgba(12,26,14,.08);background:white;
+  box-shadow:0 2px 16px rgba(12,26,14,.05);
+  transition:transform .3s;
+}
+.impact-card:hover{transform:translateY(-5px)}
+.impact-icon{font-size:2rem;margin-bottom:1rem}
+.impact-num{font-family:'Fraunces',serif;font-size:2.8rem;font-weight:900;color:var(--forest);line-height:1}
+.impact-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(12,26,14,.4);margin-top:.5rem;line-height:1.5}
+.impact-desc{font-size:.78rem;color:rgba(12,26,14,.45);margin-top:.6rem;line-height:1.55}
+.impact-quote-row{
+  margin-top:3.5rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;
+}
+.iq{
+  padding:1.75rem;background:white;border-radius:var(--r2);
+  border-left:4px solid var(--forest);
+  box-shadow:0 2px 20px rgba(12,26,14,.06);
+}
+.iq-text{font-family:'Fraunces',serif;font-size:1rem;font-style:italic;color:var(--ink);line-height:1.65;margin-bottom:1rem}
+.iq-author{font-size:.75rem;font-weight:700;color:var(--forest)}
+.iq-role{font-size:.7rem;color:rgba(12,26,14,.4);margin-top:.15rem}
+
+/* ── CTA FINAL ── */
+#cta{
+  background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(45,110,66,.2) 0%,transparent 65%),var(--ink);
+  text-align:center;padding:7rem 2.5rem;
+}
+.cta-wrap{max-width:680px;margin:0 auto}
+.cta-h{font-family:'Fraunces',serif;font-size:clamp(2.2rem,5.5vw,4.5rem);font-weight:900;line-height:1.04;color:var(--paper);margin-bottom:1.25rem;letter-spacing:-.02em}
+.cta-h em{font-style:italic;color:var(--mint)}
+.cta-p{font-size:1rem;color:rgba(244,239,228,.48);line-height:1.78;max-width:480px;margin:0 auto 2.5rem;font-weight:300}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cta-note{font-size:.75rem;color:rgba(244,239,228,.2);margin-top:1.5rem;letter-spacing:.04em}
+
+/* ── FOOTER ── */
+footer{background:#080e09;border-top:1px solid var(--border);padding:2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+.fl{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:900;color:rgba(244,239,228,.3)}
+.fc{font-size:.72rem;color:rgba(244,239,228,.18);letter-spacing:.06em}
+.flinks{display:flex;gap:1.75rem}
+.flinks a{font-size:.72rem;color:rgba(244,239,228,.22);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:rgba(244,239,228,.6)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .sec{padding:4rem 1.5rem}
+  .usp-grid,.scenarios-intro+*{gap:1.25rem}
+  .usp-grid{grid-template-columns:1fr}
+  .problem-intro{grid-template-columns:1fr;gap:2.5rem}
+  .problems-grid{grid-template-columns:1fr 1fr}
+  .scenario-panel.active{grid-template-columns:1fr}
+  .modern-grid{grid-template-columns:1fr}
+  .eco-spokes{grid-template-columns:repeat(2,1fr)}
+  .pay-grid{grid-template-columns:1fr}
+  .impact-grid{grid-template-columns:repeat(2,1fr)}
+  .impact-quote-row{grid-template-columns:1fr}
+  nav{padding:.9rem 1.25rem}
+  nav.solid{padding:.75rem 1.25rem}
+  .nav-links{display:none}
+  #usp{padding:6.5rem 1.5rem 4rem}
+  footer{flex-direction:column;text-align:center;padding:2rem 1.5rem}
+  .flinks{justify-content:center}
+}
+@media(max-width:600px){
+  .usp-headline{font-size:clamp(2.5rem,10vw,3.2rem)}
+  .problems-grid{grid-template-columns:1fr}
+  .eco-spokes{grid-template-columns:1fr 1fr}
+  .impact-grid{grid-template-columns:1fr 1fr}
+  .usp-stats-row{gap:1.5rem}
+  .usp-stat-n{font-size:2rem}
+  .scenario-tabs{gap:.4rem}
+  .s-tab{font-size:.72rem;padding:.45rem .9rem}
+  .usp-grid{grid-template-columns:1fr}
+  .sec-h{font-size:clamp(1.8rem,7vw,2.6rem)}
+  .btn-a,.btn-b{font-size:.82rem;padding:.8rem 1.6rem}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur2"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#usp" class="logo"><div class="logo-mark">🌿</div>LetsFarm</a>
+  <div class="nav-r">
+    <div class="nav-links">
+      <a href="#problem">The Crisis</a>
+      <a href="#usp-breakdown">Our USP</a>
+      <a href="#scenarios">Real Stories</a>
+      <a href="#modern">Modern Age</a>
+      <a href="#payments">Payments</a>
+      <a href="#impact">Impact</a>
+    </div>
+    <button class="nav-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Partner With Us</button>
+  </div>
+</nav>
+
+<!-- ═══ HERO USP ═══ -->
+<section id="usp">
+  <div class="usp-noise"></div>
+  <div class="usp-glow"></div>
+  <div class="usp-glow2"></div>
+  <div class="usp-inner">
+    <div class="usp-eyebrow rv"><div class="usp-eyebrow-dot"></div><span>Africa's Agricultural Revolution Starts Here</span></div>
+    <h1 class="usp-headline rv d1">
+      The <span class="em">only platform</span><br>
+      that connects<br>
+      <span class="gold">farm, health</span><br>
+      &amp; money.
+    </h1>
+    <p class="usp-sub rv d2">Every other platform solves one problem. LetsFarm solves all four — fragmented markets, exploited farmers, invisible supply chains, and disconnected nutrition — inside one intelligent ecosystem powered by Web2 and Web3.</p>
+
+    <div class="usp-pill-row rv d2">
+      <div class="usp-pill"><div class="pip" style="background:var(--mint)"></div>Smart Agri Marketplace</div>
+      <div class="usp-pill"><div class="pip" style="background:var(--amber)"></div>Seasonal Intelligence</div>
+      <div class="usp-pill"><div class="pip" style="background:#a87af0"></div>Hybrid Web2 + Web3 Payments</div>
+      <div class="usp-pill"><div class="pip" style="background:#f07a9a"></div>NetFarm Health Layer</div>
+      <div class="usp-pill"><div class="pip" style="background:var(--sage)"></div>Verified Agent Network</div>
+    </div>
+
+    <div class="usp-cta-row rv d3">
+      <button class="btn-a" onclick="document.getElementById('scenarios').scrollIntoView({behavior:'smooth'})">See Real-Life Impact</button>
+      <button class="btn-b" onclick="document.getElementById('usp-breakdown').scrollIntoView({behavior:'smooth'})">What Makes Us Different</button>
+    </div>
+
+    <div class="usp-stats-row rv d4">
+      <div><div class="usp-stat-n">$1T+</div><div class="usp-stat-l">African Agri-food Value</div></div>
+      <div><div class="usp-stat-n">40%</div><div class="usp-stat-l">Food Lost Post-harvest</div></div>
+      <div><div class="usp-stat-n">600M+</div><div class="usp-stat-l">Farmers Underserved</div></div>
+      <div><div class="usp-stat-n">0</div><div class="usp-stat-l">Platforms Like This Exist</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ THE CRISIS ═══ -->
+<section id="problem" class="sec">
+  <div class="wrap">
+    <div class="problem-intro">
+      <div>
+        <span class="eyebrow rv">The Crisis We're Solving</span>
+        <h2 class="sec-h rv d1">African agriculture is<br><em style="color:var(--rust)">bleeding.</em><br>On every front.</h2>
+        <p class="sec-p rv d2">It's not a lack of land, labour, or skill. Africa has more arable land than any continent on earth. The crisis is systemic — broken information, broken trust, broken payments, and broken nutrition intelligence. LetsFarm fixes the system, not the symptoms.</p>
+      </div>
+      <div class="rv d2">
+        <div class="crisis-visual">
+          <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,228,.3);margin-bottom:1rem">Africa's Agricultural Losses (Annual)</div>
+          <div class="crisis-bar-row">
+            <div class="crisis-bar-label">Post-harvest</div>
+            <div class="crisis-bar-track"><div class="crisis-bar-fill" style="width:40%;background:linear-gradient(90deg,#c45a2a,#e8804a)"></div></div>
+            <div class="crisis-bar-val">40%</div>
+          </div>
+          <div class="crisis-bar-row">
+            <div class="crisis-bar-label">Farmer margin loss</div>
+            <div class="crisis-bar-track"><div class="crisis-bar-fill" style="width:60%;background:linear-gradient(90deg,#c8962a,#e8c06a)"></div></div>
+            <div class="crisis-bar-val">60%</div>
+          </div>
+          <div class="crisis-bar-row">
+            <div class="crisis-bar-label">Price opacity</div>
+            <div class="crisis-bar-track"><div class="crisis-bar-fill" style="width:75%;background:linear-gradient(90deg,#5a2dc8,#a87af0)"></div></div>
+            <div class="crisis-bar-val">75%</div>
+          </div>
+          <div class="crisis-bar-row">
+            <div class="crisis-bar-label">Nutrition gap</div>
+            <div class="crisis-bar-track"><div class="crisis-bar-fill" style="width:55%;background:linear-gradient(90deg,#2d6e42,#72d48a)"></div></div>
+            <div class="crisis-bar-val">55%</div>
+          </div>
+          <div class="crisis-bar-row">
+            <div class="crisis-bar-label">Cross-border friction</div>
+            <div class="crisis-bar-track"><div class="crisis-bar-fill" style="width:82%;background:linear-gradient(90deg,#c45a2a,#f07a9a)"></div></div>
+            <div class="crisis-bar-val">82%</div>
+          </div>
+          <div class="crisis-caption">Source: FAO, World Bank, AfDB — compiled 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="problems-grid">
+      <div class="prob-card rv">
+        <div class="prob-icon">🔒</div>
+        <div class="prob-title">Information Locked Away</div>
+        <div class="prob-text">Farmers have no visibility into market prices beyond their village. Buyers can't verify supply quality before paying. Everyone operates blind.</div>
+        <div class="prob-stat">70%</div>
+        <div class="prob-stat-label">of smallholder farmers lack market price access</div>
+      </div>
+      <div class="prob-card rv d1">
+        <div class="prob-icon">⛓️</div>
+        <div class="prob-title">Middlemen Extract Value</div>
+        <div class="prob-text">3–5 intermediary layers between a farmer and a buyer means a tomato worth ₦500 to the grower reaches the shelf at ₦2,500 — the farmer sees none of the upside.</div>
+        <div class="prob-stat">60%</div>
+        <div class="prob-stat-label">of farm value captured by middlemen, not farmers</div>
+      </div>
+      <div class="prob-card rv d2">
+        <div class="prob-icon">💸</div>
+        <div class="prob-title">Payments Are Broken</div>
+        <div class="prob-text">Cross-border agricultural trade across Africa requires manual currency conversion, bank intermediaries, and 3–7 day settlement times. International buyers and sellers are blocked by invisible walls.</div>
+        <div class="prob-stat">$48B</div>
+        <div class="prob-stat-label">lost annually to intra-Africa payment friction</div>
+      </div>
+      <div class="prob-card rv">
+        <div class="prob-icon">🗓️</div>
+        <div class="prob-title">No Seasonal Intelligence</div>
+        <div class="prob-text">Distributors buy without data. Farmers plant without demand signals. The result: gluts during harvest and shortages off-season — all entirely preventable with basic data.</div>
+        <div class="prob-stat">$4B+</div>
+        <div class="prob-stat-label">in avoidable seasonal price volatility each year</div>
+      </div>
+      <div class="prob-card rv d1">
+        <div class="prob-icon">🥗</div>
+        <div class="prob-title">Nutrition Is Disconnected</div>
+        <div class="prob-text">300 million Africans are malnourished — not because food doesn't exist, but because no system connects what's nutritionally needed to what's locally available and affordable.</div>
+        <div class="prob-stat">300M</div>
+        <div class="prob-stat-label">Africans facing food insecurity despite local abundance</div>
+      </div>
+      <div class="prob-card rv d2">
+        <div class="prob-icon">🌍</div>
+        <div class="prob-title">Trust Is Missing Everywhere</div>
+        <div class="prob-text">International traders won't buy African produce remotely. Buyers won't pay before delivery. Farmers won't ship before payment. This deadlock costs billions in unrealised trade.</div>
+        <div class="prob-stat">$1T+</div>
+        <div class="prob-stat-label">unrealised agri-trade potential blocked by trust gaps</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ USP BREAKDOWN ═══ -->
+<section id="usp-breakdown" class="sec">
+  <div class="wrap">
+    <span class="eyebrow rv">What Makes LetsFarm Different</span>
+    <h2 class="sec-h rv d1">Not an app.<br>An <em>operating system</em><br>for African agriculture.</h2>
+    <p class="sec-p rv d2">Every competitor solves one slice. Twiga Foods does logistics. Farmcrowdy does investment. Hello Tractor does equipment. LetsFarm is the only platform that integrates all five layers — marketplace, intelligence, agents, health, and payments — into one interconnected ecosystem.</p>
+
+    <div class="usp-grid">
+      <div class="usp-card c1 rv">
+        <div class="usp-card-num">01</div>
+        <div class="usp-card-icon">🏪</div>
+        <div class="usp-card-title">Verified Smart Marketplace</div>
+        <div class="usp-card-body">Unlike open commodity boards, every listing on LetsFarm is agent-verified, quality-graded, and priced with real-time market data. Farmers compete for buyers. Buyers compete for supply. Everyone gets fair value.</div>
+        <span class="usp-card-tag tag-green">No other agri-platform does this at scale in Africa</span>
+      </div>
+      <div class="usp-card c2 rv d1">
+        <div class="usp-card-num">02</div>
+        <div class="usp-card-icon">📡</div>
+        <div class="usp-card-title">Seasonal Intelligence System</div>
+        <div class="usp-card-body">Real-time crop availability by region, harvest windows, price trend forecasting, and supply distribution analytics. Buyers stop guessing. Farmers stop planting blind. The entire value chain becomes predictable.</div>
+        <span class="usp-card-tag tag-gold">Powered by aggregated transaction + sensor data</span>
+      </div>
+      <div class="usp-card c3 rv d2">
+        <div class="usp-card-num">03</div>
+        <div class="usp-card-icon">🔗</div>
+        <div class="usp-card-title">Hybrid Web2 + Web3 Payments</div>
+        <div class="usp-card-body">Powered by HashPay — LetsFarm is the only agri-platform with a built-in hybrid payment layer. Local currency payments (Web2) and crypto settlements (Web3) coexist. A Nigerian buyer pays in Naira; a Ghanaian seller receives Cedis. Automatically. Instantly.</div>
+        <span class="usp-card-tag tag-purple">Unique in the entire African agri-fintech landscape</span>
+      </div>
+      <div class="usp-card c1 rv">
+        <div class="usp-card-num">04</div>
+        <div class="usp-card-icon">🤝</div>
+        <div class="usp-card-title">Decentralized Agent Network</div>
+        <div class="usp-card-body">500+ trained, verified local agents physically inspect produce, confirm quality, manage logistics, and create the human trust layer that technology alone cannot replicate. They are LetsFarm's most defensible competitive moat.</div>
+        <span class="usp-card-tag tag-green">Physical trust at digital scale — impossible to replicate quickly</span>
+      </div>
+      <div class="usp-card c2 rv d1">
+        <div class="usp-card-num">05</div>
+        <div class="usp-card-icon">🌿</div>
+        <div class="usp-card-title">NetFarm Health Intelligence</div>
+        <div class="usp-card-body">The world's first agricultural platform with a consumer nutrition layer. NetFarm connects what doctors recommend, what communities need, and what farmers grow — creating demand signals that reshape cultivation decisions from the ground up.</div>
+        <span class="usp-card-tag tag-gold">Closes the loop: health demand → farm supply</span>
+      </div>
+      <div class="usp-card c3 rv d2">
+        <div class="usp-card-num">06</div>
+        <div class="usp-card-icon">♾️</div>
+        <div class="usp-card-title">The Network Effect Flywheel</div>
+        <div class="usp-card-body">More farmers → better supply data → smarter buyers → higher farmer revenue → more farmers. More consumers → clearer demand signals → better cultivation → healthier communities → more consumers. Each layer feeds the next. It compounds.</div>
+        <span class="usp-card-tag tag-purple">Self-reinforcing flywheel no single-feature platform can build</span>
+      </div>
+    </div>
+
+    <div class="vs-row rv">
+      <div class="vs-label">Others</div>
+      <div class="vs-chips">
+        <span class="vs-chip">Twiga: logistics only</span>
+        <span class="vs-chip">Farmcrowdy: investment only</span>
+        <span class="vs-chip">Hello Tractor: equipment only</span>
+        <span class="vs-chip">AgroMall: advisory only</span>
+        <span class="vs-chip">M-Farm: pricing only</span>
+      </div>
+      <div class="vs-label" style="color:var(--mint)">LetsFarm</div>
+      <div class="vs-chips">
+        <span class="vs-chip ours">All 5 layers. One platform.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ REAL LIFE SCENARIOS ═══ -->
+<section id="scenarios" class="sec">
+  <div class="wrap">
+    <div class="scenarios-intro">
+      <span class="eyebrow rv">Real-Life Scenarios</span>
+      <h2 class="sec-h rv d1">This is what<br><em>saving agriculture</em><br>actually looks like.</h2>
+      <p class="sec-p rv d2">Not abstractions. Not projections. Real people, real problems — and exactly how LetsFarm resolves each one.</p>
+    </div>
+
+    <div class="scenario-tabs rv">
+      <button class="s-tab active" onclick="switchTab(0)">🌾 The Farmer</button>
+      <button class="s-tab" onclick="switchTab(1)">💼 The Trader</button>
+      <button class="s-tab" onclick="switchTab(2)">🏥 The Patient</button>
+      <button class="s-tab" onclick="switchTab(3)">🌍 Cross-Border</button>
+      <button class="s-tab" onclick="switchTab(4)">🎓 The Student</button>
+    </div>
+
+    <!-- FARMER -->
+    <div class="scenario-panel active" id="sp0">
+      <div class="scenario-story rv">
+        <div class="scenario-story-header">
+          <div class="scenario-avatar" style="background:linear-gradient(135deg,#1a3d2e,#2d6b4a)">👨🏾‍🌾</div>
+          <div>
+            <div class="scenario-name">Chukwuemeka, 38</div>
+            <div class="scenario-role">Tomato Farmer</div>
+            <div class="scenario-loc">📍 Kaduna State, Nigeria</div>
+          </div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-before">
+            <div class="s-label bad">⚠ Before LetsFarm</div>
+            <div class="s-text">Chukwuemeka grows 5 acres of Roma tomatoes. At harvest, one broker shows up and offers ₦3,000/bag — take it or leave it. Emeka has no other buyer, no transport, and 3 days before the produce spoils. He takes ₦3,000. His production cost was ₦2,600. He made ₦400 profit after months of work.</div>
+          </div>
+          <div class="scenario-after">
+            <div class="s-label good">✓ With LetsFarm</div>
+            <div class="s-text">Emeka lists his harvest on LetsFarm 3 weeks before picking. 12 buyers — including a Lagos distributor and a Ghanaian importer — place competing bids. A LetsFarm agent confirms quality on-site. The winning bid is ₦5,400/bag. Transport is coordinated through the platform. Payment settles within 24 hours directly to his account.</div>
+          </div>
+          <div class="scenario-outcome">
+            <div class="scenario-outcome-title">📊 Measured Outcome</div>
+            <div class="outcome-metrics">
+              <div class="om"><div class="om-n">80%</div><div class="om-l">Income increase</div></div>
+              <div class="om"><div class="om-n">0</div><div class="om-l">Spoiled bags</div></div>
+              <div class="om"><div class="om-n">24h</div><div class="om-l">Payment time</div></div>
+              <div class="om"><div class="om-n">12</div><div class="om-l">Competing buyers</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scenario-how rv d1">
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,228,.3);margin-bottom:1.25rem">How LetsFarm Makes This Happen</div>
+        <div class="how-step"><div class="how-step-ico">📋</div><div><div class="how-step-title">Farmer Lists Produce</div><div class="how-step-text">Emeka uploads produce details, expected harvest volume, and desired price. The listing is visible to verified buyers across Africa immediately.</div><span class="how-step-tag">Smart Marketplace</span></div></div>
+        <div class="how-step"><div class="how-step-ico">🤝</div><div><div class="how-step-title">Agent Verifies On-Site</div><div class="how-step-text">A local LetsFarm agent visits Emeka's farm, grades the produce quality, and confirms quantity. Buyers receive verified quality certificates.</div><span class="how-step-tag">Agent Network</span></div></div>
+        <div class="how-step"><div class="how-step-ico">💹</div><div><div class="how-step-title">Competitive Bidding Opens</div><div class="how-step-text">Multiple verified buyers bid simultaneously, driven by real-time demand and Seasonal Intelligence data showing peak tomato demand in urban centres.</div><span class="how-step-tag">Price Intelligence</span></div></div>
+        <div class="how-step"><div class="how-step-ico">💸</div><div><div class="how-step-title">Instant Cross-Currency Settlement</div><div class="how-step-text">The Ghanaian buyer pays in Cedis. LetsFarm's HashPay layer converts and settles in Naira to Emeka's account within hours. No bank delays, no FX bureaus.</div><span class="how-step-tag">Web2 + Web3 Payments</span></div></div>
+      </div>
+    </div>
+
+    <!-- TRADER -->
+    <div class="scenario-panel" id="sp1">
+      <div class="scenario-story rv">
+        <div class="scenario-story-header">
+          <div class="scenario-avatar" style="background:linear-gradient(135deg,#2a1a0a,#5a3a10)">👩🏽‍💼</div>
+          <div>
+            <div class="scenario-name">Tolu Adeyemi, 31</div>
+            <div class="scenario-role">Agri-Entrepreneur</div>
+            <div class="scenario-loc">📍 Abuja, Nigeria</div>
+          </div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-before">
+            <div class="s-label bad">⚠ Before LetsFarm</div>
+            <div class="s-text">Tolu wants to trade Irish potatoes from Plateau State to Lagos. She travels 8 hours, finds a market she doesn't understand, pays a broker she can't verify, and ships produce that arrives 30% spoiled. She loses ₦280,000 on her first trade. She quits.</div>
+          </div>
+          <div class="scenario-after">
+            <div class="s-label good">✓ With LetsFarm</div>
+            <div class="s-text">Tolu opens LetsFarm from Abuja. The Seasonal Intelligence shows Plateau is at peak potato season. She filters by region, selects a verified listing with 4.9-star agent certification, places an order, and a LetsFarm agent handles inspection, packaging, and cold-chain logistics. Her first shipment arrives intact. She makes ₦340,000 profit. She scales to 3 states by month 3.</div>
+          </div>
+          <div class="scenario-outcome">
+            <div class="scenario-outcome-title">📊 Measured Outcome</div>
+            <div class="outcome-metrics">
+              <div class="om"><div class="om-n">₦340K</div><div class="om-l">First trade profit</div></div>
+              <div class="om"><div class="om-n">0h</div><div class="om-l">Travel required</div></div>
+              <div class="om"><div class="om-n">3</div><div class="om-l">States scaled to</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scenario-how rv d1">
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,228,.3);margin-bottom:1.25rem">How LetsFarm Makes This Happen</div>
+        <div class="how-step"><div class="how-step-ico">📡</div><div><div class="how-step-title">Seasonal Intelligence Guides Entry</div><div class="how-step-text">LetsFarm's regional harvest calendar shows exactly when and where specific crops peak, eliminating guesswork from trade planning.</div><span class="how-step-tag">Seasonal Intelligence</span></div></div>
+        <div class="how-step"><div class="how-step-ico">✅</div><div><div class="how-step-title">Agent-Verified Supply</div><div class="how-step-text">Every listing Tolu sees is backed by a physical agent inspection report. Quality is guaranteed before money moves. No more spoilage surprises.</div><span class="how-step-tag">Agent Network</span></div></div>
+        <div class="how-step"><div class="how-step-ico">🚚</div><div><div class="how-step-title">Integrated Logistics</div><div class="how-step-text">Cold-chain transport partners are embedded in the platform. Tolu books end-to-end logistics from the same interface. No external coordination required.</div><span class="how-step-tag">Logistics Integration</span></div></div>
+        <div class="how-step"><div class="how-step-ico">📈</div><div><div class="how-step-title">Trade History Builds Credit Profile</div><div class="how-step-text">Every successful trade builds Tolu's LetsFarm merchant score, unlocking trade financing, premium listings, and bulk buyer relationships.</div><span class="how-step-tag">Merchant Intelligence</span></div></div>
+      </div>
+    </div>
+
+    <!-- PATIENT -->
+    <div class="scenario-panel" id="sp2">
+      <div class="scenario-story rv">
+        <div class="scenario-story-header">
+          <div class="scenario-avatar" style="background:linear-gradient(135deg,#0a2a3d,#1a5a6b)">👩🏿</div>
+          <div>
+            <div class="scenario-name">Mrs. Nkechi Obi, 44</div>
+            <div class="scenario-role">Patient / Mother</div>
+            <div class="scenario-loc">📍 Port Harcourt, Nigeria</div>
+          </div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-before">
+            <div class="s-label bad">⚠ Before NetFarm</div>
+            <div class="s-text">Nkechi's doctor tells her she has iron-deficiency anaemia. He recommends "iron-rich foods." Nkechi buys imported spinach supplements at ₦4,500 she can barely afford. Her iron levels don't improve because she can't sustain the cost. She has no idea that ugu leaf, available 200 metres from her home at ₦300, contains 3× the iron of spinach.</div>
+          </div>
+          <div class="scenario-after">
+            <div class="s-label good">✓ With NetFarm</div>
+            <div class="s-text">Nkechi enters her health goal on NetFarm: "increase iron levels." The system cross-references her location, the current seasonal availability, and local market data. It surfaces ugu leaf, moringa, and black-eyed beans — all available within 400 metres, all in season, all under ₦500. Her iron levels normalise within 6 weeks. Total food cost: ₦1,200/week vs ₦4,500/week.</div>
+          </div>
+          <div class="scenario-outcome">
+            <div class="scenario-outcome-title">📊 Measured Outcome</div>
+            <div class="outcome-metrics">
+              <div class="om"><div class="om-n">73%</div><div class="om-l">Cost reduction</div></div>
+              <div class="om"><div class="om-n">6wk</div><div class="om-l">Recovery time</div></div>
+              <div class="om"><div class="om-n">Local</div><div class="om-l">All foods sourced</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scenario-how rv d1">
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,228,.3);margin-bottom:1.25rem">How NetFarm Makes This Happen</div>
+        <div class="how-step"><div class="how-step-ico">🎯</div><div><div class="how-step-title">Health Goal Profiling</div><div class="how-step-text">NetFarm takes the user's health need — anaemia, diabetes management, pregnancy nutrition — and maps it to specific macro and micro nutrient requirements.</div><span class="how-step-tag">Health Intelligence</span></div></div>
+        <div class="how-step"><div class="how-step-ico">📍</div><div><div class="how-step-title">Hyperlocal Availability Match</div><div class="how-step-text">The system queries real-time market data to find which recommended foods are available within the user's proximity, in season, and at accessible price points.</div><span class="how-step-tag">Seasonal + Location Data</span></div></div>
+        <div class="how-step"><div class="how-step-ico">🔄</div><div><div class="how-step-title">Demand Signal to Farmers</div><div class="how-step-text">As thousands of users in Port Harcourt search for iron-rich foods, LetsFarm surfaces this demand signal to nearby ugu farmers — incentivising more cultivation.</div><span class="how-step-tag">Demand Feedback Loop</span></div></div>
+        <div class="how-step"><div class="how-step-ico">🛒</div><div><div class="how-step-title">One-Tap Market Order</div><div class="how-step-text">Nkechi can order directly through NetFarm from a nearby verified supplier, with same-day delivery coordinated by a local LetsFarm agent.</div><span class="how-step-tag">Marketplace Integration</span></div></div>
+      </div>
+    </div>
+
+    <!-- CROSS BORDER -->
+    <div class="scenario-panel" id="sp3">
+      <div class="scenario-story rv">
+        <div class="scenario-story-header">
+          <div class="scenario-avatar" style="background:linear-gradient(135deg,#1a0a3d,#3d1a6b)">👨🏾‍💻</div>
+          <div>
+            <div class="scenario-name">Kwame Asante, 29</div>
+            <div class="scenario-role">Cocoa Importer</div>
+            <div class="scenario-loc">📍 Accra, Ghana → Lagos, Nigeria</div>
+          </div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-before">
+            <div class="s-label bad">⚠ Before LetsFarm</div>
+            <div class="s-text">Kwame needs 10 tons of Grade A cocoa from Ondo, Nigeria. He flies to Lagos (₦180,000 flight), hires a fixer (₦50,000), waits 3 days for quality verification, transfers USD through a bureau de change losing 8% to FX spread, and waits 5 days for payment confirmation before the farmer releases the goods. Total friction cost: ~₦680,000 above the cocoa price itself.</div>
+          </div>
+          <div class="scenario-after">
+            <div class="s-label good">✓ With LetsFarm + HashPay</div>
+            <div class="s-text">Kwame places a sourcing request on LetsFarm specifying grade, quantity, and delivery timeline. A LetsFarm agent in Ondo inspects 3 farms, sends photo and lab reports, and confirms 11 tons available at Grade A. Kwame pays in Ghanaian Cedis. HashPay's hybrid Web2/Web3 layer converts to Naira and settles to the farmer in 4 hours. The agent coordinates export logistics. Kwame's friction cost: ₦45,000.</div>
+          </div>
+          <div class="scenario-outcome">
+            <div class="scenario-outcome-title">📊 Measured Outcome</div>
+            <div class="outcome-metrics">
+              <div class="om"><div class="om-n">93%</div><div class="om-l">Friction cost cut</div></div>
+              <div class="om"><div class="om-n">4h</div><div class="om-l">Payment settlement</div></div>
+              <div class="om"><div class="om-n">0</div><div class="om-l">Flights required</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scenario-how rv d1">
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,228,.3);margin-bottom:1.25rem">How LetsFarm + HashPay Makes This Happen</div>
+        <div class="how-step"><div class="how-step-ico">🌍</div><div><div class="how-step-title">Cross-Border Sourcing Request</div><div class="how-step-text">Kwame specifies crop, grade, quantity, and timeline. LetsFarm matches him to verified suppliers in the target region within hours, not days.</div><span class="how-step-tag">Smart Marketplace</span></div></div>
+        <div class="how-step"><div class="how-step-ico">🔬</div><div><div class="how-step-title">Remote Quality Verification</div><div class="how-step-text">A local agent conducts physical and lab-grade quality checks, providing photo documentation and a verified quality certificate — eliminating the need for Kwame to travel.</div><span class="how-step-tag">Agent Network</span></div></div>
+        <div class="how-step"><div class="how-step-ico">💱</div><div><div class="how-step-title">HashPay: Automatic Currency Bridge</div><div class="how-step-text">Kwame pays in Cedis. HashPay's hybrid layer handles the conversion — routing through Web2 banking rails for large amounts and Web3 stablecoins for speed — settling in Naira to the Nigerian farmer within hours.</div><span class="how-step-tag">Web2 + Web3 Payments</span></div></div>
+        <div class="how-step"><div class="how-step-ico">📦</div><div><div class="how-step-title">Agent-Managed Export Logistics</div><div class="how-step-text">The LetsFarm agent coordinates packaging, export documentation, and freight booking through the platform's logistics network. Kwame tracks the shipment in real-time.</div><span class="how-step-tag">Logistics + Agent</span></div></div>
+      </div>
+    </div>
+
+    <!-- STUDENT -->
+    <div class="scenario-panel" id="sp4">
+      <div class="scenario-story rv">
+        <div class="scenario-story-header">
+          <div class="scenario-avatar" style="background:linear-gradient(135deg,#0a1a3d,#1a3d6b)">👨🏽‍🎓</div>
+          <div>
+            <div class="scenario-name">Emre Bello, 22</div>
+            <div class="scenario-role">University Student</div>
+            <div class="scenario-loc">📍 University of Lagos, Nigeria</div>
+          </div>
+        </div>
+        <div class="scenario-body">
+          <div class="scenario-before">
+            <div class="s-label bad">⚠ Before NetFarm</div>
+            <div class="s-text">Emre has final exams in 3 weeks. He's exhausted, eating rice and noodles daily because he doesn't know what else to cook affordably. His concentration is poor. He searches online for "foods for brain focus" — Google returns articles recommending salmon, blueberries, and avocado. None of these are accessible or affordable on his ₦8,000/month food budget in Lagos.</div>
+          </div>
+          <div class="scenario-after">
+            <div class="s-label good">✓ With NetFarm</div>
+            <div class="s-text">Emre opens NetFarm and selects "exam preparation — focus and energy." NetFarm surfaces tiger nuts, ofada rice, garden eggs, and groundnuts — all locally grown, in season in Lagos State, available within 10 minutes of his campus, and all within his budget. It even shows a simple 5-day meal plan. He eats better for ₦1,200 less per week than before. He passes his exams.</div>
+          </div>
+          <div class="scenario-outcome">
+            <div class="scenario-outcome-title">📊 Measured Outcome</div>
+            <div class="outcome-metrics">
+              <div class="om"><div class="om-n">100%</div><div class="om-l">Local foods used</div></div>
+              <div class="om"><div class="om-n">₦1.2K</div><div class="om-l">Weekly savings</div></div>
+              <div class="om"><div class="om-n">10min</div><div class="om-l">Distance to source</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="scenario-how rv d1">
+        <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,239,228,.3);margin-bottom:1.25rem">How NetFarm Makes This Happen</div>
+        <div class="how-step"><div class="how-step-ico">🧠</div><div><div class="how-step-title">Goal-Based Nutrition Mapping</div><div class="how-step-text">NetFarm maps Emre's stated goal — focus and energy — to specific nutrients (omega-3, B vitamins, complex carbs) and then to local African foods that provide them.</div><span class="how-step-tag">Nutrition Intelligence</span></div></div>
+        <div class="how-step"><div class="how-step-ico">💰</div><div><div class="how-step-title">Budget-Aware Recommendations</div><div class="how-step-text">The platform knows Emre's food budget and filters recommendations accordingly — surfacing only what's genuinely affordable, not aspirational dietary advice divorced from economic reality.</div><span class="how-step-tag">Contextual Intelligence</span></div></div>
+        <div class="how-step"><div class="how-step-ico">📅</div><div><div class="how-step-title">Seasonal + Local Availability Filter</div><div class="how-step-text">Every recommendation is cross-checked against real-time market data for Lagos State. If a food isn't in season or available nearby, it isn't recommended — period.</div><span class="how-step-tag">Seasonal Intelligence</span></div></div>
+        <div class="how-step"><div class="how-step-ico">🌱</div><div><div class="how-step-title">Aggregate Demand Shapes Supply</div><div class="how-step-text">As 10,000 Lagos students search for focus foods, LetsFarm sends demand signal reports to peri-urban Lagos farmers — spurring planting decisions that serve the community.</div><span class="how-step-tag">Demand Feedback Loop</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ MODERN AGE ═══ -->
+<section id="modern" class="sec">
+  <div class="wrap">
+    <span class="eyebrow rv">Why Now?</span>
+    <h2 class="sec-h rv d1" style="color:var(--ink)">Agriculture's <em style="color:var(--forest)">biggest threats</em><br>demand a modern answer.</h2>
+    <p class="sec-p rv d2" style="color:rgba(12,26,14,.52)">The global food system is under pressure from four converging forces. LetsFarm was designed to address all four — not as a reaction, but as the infrastructure that makes African agriculture crisis-proof.</p>
+    <div class="modern-grid">
+      <div class="modern-card rv">
+        <div class="modern-card-top">
+          <div class="modern-card-icon">🌡️</div>
+          <div class="modern-card-title">Climate Disruption</div>
+          <div class="modern-card-subtitle">Seasonal Intelligence responds in real-time</div>
+        </div>
+        <div class="modern-card-body">
+          <div class="modern-card-text">Erratic rainfall, unpredictable harvest windows, and shifting growing zones are making traditional farming calendars obsolete. Farmers who planted by experience for decades now face seasons that no longer follow historical patterns.</div>
+          <div class="modern-bullets">
+            <div class="mb"><div class="mb-dot">✓</div>LetsFarm's Seasonal Intelligence aggregates weather, soil, and satellite data to provide real-time updated harvest forecasts — not last year's calendar.</div>
+            <div class="mb"><div class="mb-dot">✓</div>Buyers receive early warnings when a key crop region faces climate stress, enabling procurement diversification before shortages hit.</div>
+            <div class="mb"><div class="mb-dot">✓</div>Farmers receive crop-switching recommendations based on what their soil and climate conditions can actually support this season.</div>
+          </div>
+        </div>
+      </div>
+      <div class="modern-card rv d1">
+        <div class="modern-card-top">
+          <div class="modern-card-icon">📱</div>
+          <div class="modern-card-title">The Mobile Generation</div>
+          <div class="modern-card-subtitle">615M smartphones by 2025 — agriculture stays offline</div>
+        </div>
+        <div class="modern-card-body">
+          <div class="modern-card-text">Africa's youth — 60% of the population — are digital natives. They buy on Jumia. They bank on Opay. They communicate on WhatsApp. But agriculture has not yet been built for them. The result: a generation abandoning farming as a career option.</div>
+          <div class="modern-bullets">
+            <div class="mb"><div class="mb-dot">✓</div>LetsFarm gives the 22-year-old in Lagos the same tools as a seasoned commodity trader — market access, verified supply, price data, and logistics — from their phone.</div>
+            <div class="mb"><div class="mb-dot">✓</div>A new category of "digital agri-entrepreneur" is created — people who trade agriculture profitably without owning a single farm.</div>
+            <div class="mb"><div class="mb-dot">✓</div>Youth engagement in the food system builds the next generation of agricultural participation rather than exodus.</div>
+          </div>
+        </div>
+      </div>
+      <div class="modern-card rv">
+        <div class="modern-card-top">
+          <div class="modern-card-icon">🍽️</div>
+          <div class="modern-card-title">The Nutrition Transition</div>
+          <div class="modern-card-subtitle">Ultra-processed food is replacing local diets</div>
+        </div>
+        <div class="modern-card-body">
+          <div class="modern-card-text">As Africa urbanises, traditional diets are being replaced by imported processed food — not because local food is inferior, but because there's no intelligence system connecting local availability to personal dietary needs. The result is a double burden: malnutrition and obesity, coexisting.</div>
+          <div class="modern-bullets">
+            <div class="mb"><div class="mb-dot">✓</div>NetFarm creates the infrastructure for Africa's "local food renaissance" — making indigenous superfoods as accessible as a processed snack.</div>
+            <div class="mb"><div class="mb-dot">✓</div>Demand for local nutritious foods, when aggregated and signalled to farmers, reshapes what Africa grows — transitioning away from cash-crop monocultures toward food-system resilience.</div>
+            <div class="mb"><div class="mb-dot">✓</div>Public health outcomes improve when communities eat seasonally local — NetFarm makes this effortless rather than aspirational.</div>
+          </div>
+        </div>
+      </div>
+      <div class="modern-card rv d1">
+        <div class="modern-card-top">
+          <div class="modern-card-icon">🔗</div>
+          <div class="modern-card-title">The African Free Trade Era</div>
+          <div class="modern-card-subtitle">AfCFTA opens markets — payment infrastructure is missing</div>
+        </div>
+        <div class="modern-card-body">
+          <div class="modern-card-text">The African Continental Free Trade Area (AfCFTA) is designed to unlock $3.4 trillion in intra-African trade. But removing tariffs means nothing if a tomato farmer in Nigeria still can't efficiently receive payment from a buyer in Ghana. The payment infrastructure for intra-African agri-trade does not yet exist at scale.</div>
+          <div class="modern-bullets">
+            <div class="mb"><div class="mb-dot">✓</div>HashPay's hybrid Web2/Web3 payment layer is the missing infrastructure — enabling any farmer and any buyer across 54 countries to transact in their local currency, instantly.</div>
+            <div class="mb"><div class="mb-dot">✓</div>LetsFarm becomes the commercial operating layer of AfCFTA for agricultural trade — the platform through which the free trade agreement actually functions in practice.</div>
+            <div class="mb"><div class="mb-dot">✓</div>As cross-border agricultural trade volumes grow on LetsFarm, payment data creates Africa's first real agricultural credit scoring system for smallholders.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ PAYMENTS ═══ -->
+<section id="payments" class="sec">
+  <div class="wrap">
+    <div class="pay-grid">
+      <div>
+        <span class="eyebrow rv">Powered by HashPay</span>
+        <h2 class="sec-h rv d1">The payment layer<br>agriculture<br><em>never had.</em></h2>
+        <p class="sec-p rv d2">Every agricultural platform in Africa stops at the marketplace. LetsFarm goes further — embedding a full hybrid payment infrastructure that makes cross-border agri-trade as seamless as sending a WhatsApp message.</p>
+        <div class="pay-features rv d3">
+          <div class="pf"><div class="pf-ico">🏦</div><div><div class="pf-title">Local-to-Local Currency</div><div class="pf-text">A Nigerian seller quotes in Naira. A Kenyan buyer pays in Shillings. LetsFarm auto-converts. No bureau de change, no bank wire, no FX loss.</div></div></div>
+          <div class="pf"><div class="pf-ico">⚡</div><div><div class="pf-title">4-Hour Settlement</div><div class="pf-text">Traditional cross-border agricultural payments take 3–7 days. HashPay settles in under 4 hours — bridging Web2 banking rails and Web3 stablecoin speed depending on transaction size.</div></div></div>
+          <div class="pf"><div class="pf-ico">🔒</div><div><div class="pf-title">Escrow-Protected Trades</div><div class="pf-text">Payments are held in smart escrow until agent-verified delivery is confirmed. Neither party bears risk. Trust is built into the transaction structure — not assumed.</div></div></div>
+          <div class="pf"><div class="pf-ico">📊</div><div><div class="pf-title">Transaction History = Credit Score</div><div class="pf-text">Every payment builds a verifiable trade record — creating Africa's first agri-specific financial identity for smallholder farmers, unlocking access to loans, insurance, and institutional buyers.</div></div></div>
+        </div>
+      </div>
+      <div class="rv d2">
+        <div class="pay-visual">
+          <div style="margin-bottom:1.25rem"><span class="pay-badge">⚡ HashPay Live Transactions</span></div>
+          <div class="pay-screen">
+            <div class="pay-screen-title">Cross-Border Settlement — Live</div>
+            <div class="pay-row">
+              <div class="pay-flag">🇳🇬</div>
+              <div><div class="pay-currency">Naira (NGN)</div><div class="pay-amount">₦2,400,000 · Tomatoes · Kaduna</div></div>
+              <div class="pay-arrow"><div class="pay-arrow-line"></div><div class="pay-arrow-icon">→</div><div class="pay-arrow-line"></div></div>
+              <div><div class="pay-converted">GH₵ 14,820</div><div class="pay-converted-label">Cedis · Settled 2h ago</div></div>
+            </div>
+            <div class="pay-row">
+              <div class="pay-flag">🇬🇭</div>
+              <div><div class="pay-currency">Cedis (GHS)</div><div class="pay-amount">GH₵ 8,400 · Cocoa · Kumasi</div></div>
+              <div class="pay-arrow"><div class="pay-arrow-line"></div><div class="pay-arrow-icon">→</div><div class="pay-arrow-line"></div></div>
+              <div><div class="pay-converted">KSh 108,000</div><div class="pay-converted-label">Shillings · Settled 4h ago</div></div>
+            </div>
+            <div class="pay-row">
+              <div class="pay-flag">🇰🇪</div>
+              <div><div class="pay-currency">Shillings (KES)</div><div class="pay-amount">KSh 340,000 · Coffee · Nairobi</div></div>
+              <div class="pay-arrow"><div class="pay-arrow-line"></div><div class="pay-arrow-icon">→</div><div class="pay-arrow-line"></div></div>
+              <div><div class="pay-converted">$2,640 USDC</div><div class="pay-converted-label">Stablecoin · Settled 1h ago</div></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+            <div style="flex:1;background:rgba(114,212,138,.08);border:1px solid var(--border2);border-radius:var(--r);padding:1rem;text-align:center">
+              <div style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;color:var(--mint)">54</div>
+              <div style="font-size:.65rem;color:rgba(244,239,228,.35);text-transform:uppercase;letter-spacing:.07em;margin-top:.25rem">Countries Supported</div>
+            </div>
+            <div style="flex:1;background:rgba(200,150,42,.08);border:1px solid rgba(200,150,42,.2);border-radius:var(--r);padding:1rem;text-align:center">
+              <div style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;color:var(--amber)">&lt;4h</div>
+              <div style="font-size:.65rem;color:rgba(244,239,228,.35);text-transform:uppercase;letter-spacing:.07em;margin-top:.25rem">Settlement Time</div>
+            </div>
+            <div style="flex:1;background:rgba(168,122,240,.08);border:1px solid rgba(168,122,240,.2);border-radius:var(--r);padding:1rem;text-align:center">
+              <div style="font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;color:#c4a0f8">0%</div>
+              <div style="font-size:.65rem;color:rgba(244,239,228,.35);text-transform:uppercase;letter-spacing:.07em;margin-top:.25rem">FX Bureau Fees</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ ECOSYSTEM ═══ -->
+<section id="ecosystem" class="sec">
+  <div class="wrap">
+    <span class="eyebrow rv">The Full Ecosystem</span>
+    <h2 class="sec-h rv d1">Five layers.<br>One <em>self-reinforcing</em> system.</h2>
+    <p class="sec-p rv d2">This is what no competitor can replicate quickly. Each layer of LetsFarm feeds data, trust, and value into the others — creating a compounding network effect that grows stronger with every transaction.</p>
+
+    <div class="eco-diagram rv d2">
+      <div class="eco-center">
+        <div class="eco-hub"><div class="eco-hub-icon">🌿</div><div class="eco-hub-title">LetsFarm</div><div class="eco-hub-sub">Agricultural Operating System</div></div>
+      </div>
+      <div class="eco-flow">
+        <div class="eco-flow-item">🌾 Farmers list produce</div>
+        <div class="eco-flow-arrow">→</div>
+        <div class="eco-flow-item">🤝 Agents verify quality</div>
+        <div class="eco-flow-arrow">→</div>
+        <div class="eco-flow-item">📡 Intelligence prices it</div>
+        <div class="eco-flow-arrow">→</div>
+        <div class="eco-flow-item">💸 HashPay settles it</div>
+        <div class="eco-flow-arrow">→</div>
+        <div class="eco-flow-item">🥗 NetFarm demands more</div>
+      </div>
+      <div class="eco-spokes">
+        <div class="eco-spoke"><div class="eco-spoke-icon">🏪</div><div class="eco-spoke-title">Smart Marketplace</div><div class="eco-spoke-text">Verified supply meets verified demand. Real-time competitive bidding. Fair prices for farmers.</div><span class="eco-spoke-tag">Core Revenue Layer</span></div>
+        <div class="eco-spoke"><div class="eco-spoke-icon">📡</div><div class="eco-spoke-title">Seasonal Intelligence</div><div class="eco-spoke-text">Crop calendars, price forecasts, supply analytics. Every participant makes better decisions.</div><span class="eco-spoke-tag">Data Moat</span></div>
+        <div class="eco-spoke"><div class="eco-spoke-icon">🤝</div><div class="eco-spoke-title">Agent Network</div><div class="eco-spoke-text">500+ verified local agents. Physical trust at digital scale. The hardest layer for competitors to copy.</div><span class="eco-spoke-tag">Competitive Moat</span></div>
+        <div class="eco-spoke"><div class="eco-spoke-icon">💸</div><div class="eco-spoke-title">HashPay Payments</div><div class="eco-spoke-text">Hybrid Web2/Web3 cross-currency settlement. 4-hour clearance across 54 African countries.</div><span class="eco-spoke-tag">Unique Infrastructure</span></div>
+        <div class="eco-spoke"><div class="eco-spoke-icon">🌿</div><div class="eco-spoke-title">NetFarm Health</div><div class="eco-spoke-text">Consumer nutrition intelligence tied to local seasonal availability. Demand signals that reshape farming.</div><span class="eco-spoke-tag">Demand Signal Engine</span></div>
+        <div class="eco-spoke"><div class="eco-spoke-icon">♾️</div><div class="eco-spoke-title">The Flywheel</div><div class="eco-spoke-text">Each layer feeds the next. More data → better prices → more farmers → more buyers → more health users → more demand data. Compounds indefinitely.</div><span class="eco-spoke-tag">Network Effect</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ IMPACT ═══ -->
+<section id="impact" class="sec">
+  <div class="wrap">
+    <span class="eyebrow rv">Projected Impact</span>
+    <h2 class="sec-h rv d1" style="color:var(--ink)">What <em style="color:var(--forest)">full deployment</em><br>looks like.</h2>
+    <div class="impact-grid">
+      <div class="impact-card rv"><div class="impact-icon">👨🏾‍🌾</div><div class="impact-num">10M+</div><div class="impact-label">Farmers Reached by Year 5</div><div class="impact-desc">Across Nigeria, Ghana, Kenya, Ethiopia, and Côte d'Ivoire — the five Phase 1 markets.</div></div>
+      <div class="impact-card rv d1"><div class="impact-icon">💰</div><div class="impact-num">80%</div><div class="impact-label">Average Farmer Income Increase</div><div class="impact-desc">When broker exploitation is eliminated and competitive bidding is introduced, farm gate prices increase dramatically.</div></div>
+      <div class="impact-card rv d2"><div class="impact-icon">🌍</div><div class="impact-num">$12B</div><div class="impact-label">Intra-African Agri-Trade Unlocked</div><div class="impact-desc">By removing payment friction and trust barriers, LetsFarm enables billions in agricultural trade that is currently impossible.</div></div>
+      <div class="impact-card rv d3"><div class="impact-icon">🥗</div><div class="impact-num">50M</div><div class="impact-label">Nutrition Outcomes Improved</div><div class="impact-desc">NetFarm's hyperlocal guidance makes healthy local eating accessible to urban populations at scale.</div></div>
+    </div>
+    <div class="impact-quote-row">
+      <div class="iq rv"><div class="iq-text">"LetsFarm doesn't just improve agriculture — it replaces the broken infrastructure that has held it back for decades."</div><div class="iq-author">Agricultural Economist Perspective</div><div class="iq-role">On platforms addressing systemic market failure</div></div>
+      <div class="iq rv d1"><div class="iq-text">"The combination of physical agent verification with digital marketplace access is the first model that actually solves the Africa-specific trust problem in commodity trade."</div><div class="iq-author">Trade Finance Analyst Perspective</div><div class="iq-role">On LetsFarm's agent-digital hybrid model</div></div>
+      <div class="iq rv d2"><div class="iq-text">"When you connect what communities need nutritionally to what farmers grow locally, you don't just improve health — you reshape the entire agricultural supply chain from demand upward."</div><div class="iq-author">Public Health Strategist Perspective</div><div class="iq-role">On NetFarm's demand-signal model</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section id="cta">
+  <div class="cta-wrap">
+    <h2 class="cta-h rv">The infrastructure<br>Africa needs.<br><em>Built now.</em></h2>
+    <p class="cta-p rv d1">We are raising to deploy across 5 African markets in 18 months. We're looking for strategic investors, institutional partners, and governments who see what we see: a continent ready for its agricultural operating system.</p>
+    <div class="cta-btns rv d2">
+      <button class="btn-a">Request Investment Deck</button>
+      <button class="btn-b">Schedule a Conversation</button>
+    </div>
+    <div class="cta-note rv d3">LetsFarm · HashPay Integration · NetFarm Health · 54-Country Vision</div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl">LetsFarm</div>
+  <div class="fc">© 2025 LetsFarm. Agricultural Intelligence Ecosystem for Africa.</div>
+  <div class="flinks"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Press</a><a href="#">Contact</a></div>
+</footer>
+
+<script>
+// Cursor
+const c1=document.getElementById('cur'),c2=document.getElementById('cur2');
+let mx=0,my=0,cx=0,cy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;c1.style.left=mx+'px';c1.style.top=my+'px'});
+(function loop(){cx+=(mx-cx)*.14;cy+=(my-cy)*.14;c2.style.left=cx+'px';c2.style.top=cy+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('button,a,.usp-card,.prob-card,.how-step,.modern-card,.impact-card,.eco-spoke,.pf,.s-tab').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{c2.style.width='50px';c2.style.height='50px';c2.style.borderColor='rgba(114,212,138,.7)'});
+  el.addEventListener('mouseleave',()=>{c2.style.width='36px';c2.style.height='36px';c2.style.borderColor='rgba(114,212,138,.4)'});
+});
+
+// Nav
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>50));
+
+// Reveal
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+// Scenario tabs
+function switchTab(i){
+  document.querySelectorAll('.s-tab').forEach((t,j)=>t.classList.toggle('active',i===j));
+  document.querySelectorAll('.scenario-panel').forEach((p,j)=>{
+    p.classList.toggle('active',i===j);
+  });
+}
+// make tabs clickable on mobile
+document.querySelectorAll('.s-tab,.btn-a,.btn-b,.nav-btn').forEach(el=>el.style.cursor='pointer');
+</script>
+</body>
+</html>
